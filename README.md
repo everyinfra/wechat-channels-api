@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public WeChat Channels data with Python or curl. You can search WeChat Channels videos by keyword and read an account's profile, its videos, one video's details, and its comments. You need one EveryInfra API key. You do not need a WeChat account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $6.81 to $60.00 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra WeChat Channels API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+This repo reads public WeChat Channels data with Python or curl. You can search WeChat Channels videos by keyword and read an account's profile, its videos, one video's details, and its comments. You need one EveryInfra API key. You do not need a WeChat account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $6.81 to $60.00 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra WeChat Channels API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -24,7 +24,7 @@ python main.py comments <video id> --out comments.csv
 - `search` results carry no video or account id, so they cannot feed `video` or `posts`. For `video` and `comments`, pass the `id` from a `posts` result or a video share link.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
 - `--pages N` follows `next_page_token` for N pages. Each page counts as one call.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -62,7 +62,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_mcp>
 
 ### Price
 
@@ -76,7 +76,7 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 
 - Billing is per call, about $0.0068 to $0.06 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -96,7 +96,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_fields_search>
 
 #### `profile` (profile or object details)
 
@@ -113,7 +113,7 @@ All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/search
 | `linked_accounts` | Other WeChat accounts linked to this Channels account (profile), each with name and type, such as an Official Account; absent when there are none. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -138,7 +138,7 @@ All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/profil
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_fields_user_posts>
 
 #### `video` (video details)
 
@@ -163,7 +163,7 @@ All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/user_p
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_fields_video>
 
 #### `comments` (comments)
 
@@ -179,7 +179,7 @@ All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/video?
 | `ip_location` | The commenter's IP region as Channels displays it, in Chinese characters or in English, such as Beijing (comments). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+All parameters and fields: <https://everyinfra.com/en/wechat-channels-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_fields_comments>
 
 ### FAQ
 
@@ -189,11 +189,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $6.81 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+Billing is per call, from $6.81 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_faq>
 
 **Can I connect the WeChat Channels API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>. An agent can then search WeChat Channels content, read comments, and look up accounts by itself.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_faq>. An agent can then search WeChat Channels content, read comments, and look up accounts by itself.
 
 **What legal points apply when I use WeChat Channels data?**
 
@@ -209,7 +209,7 @@ The EveryInfra WeChat Channels API has 5 capabilities:
 - profile or object details
 - comments
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_faq>
 
 ### Tested
 
@@ -225,7 +225,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读微信视频号公开数据：按关键词搜视频号视频，读账号资料、账号的视频列表、单条视频详情和评论。只需一把 EveryInfra API Key，不用微信视频号账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $6.81 到 $60.00，失败和空结果不收费。微信视频号共 5 个能力：<https://everyinfra.com/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+本仓库用 Python 或 curl 读微信视频号公开数据：按关键词搜视频号视频，读账号资料、账号的视频列表、单条视频详情和评论。只需一把 EveryInfra API Key，不用微信视频号账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $6.81 到 $60.00，失败和空结果不收费。微信视频号共 5 个能力：<https://everyinfra.com/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -245,7 +245,7 @@ python main.py comments <视频 ID> --out comments.csv
 - `search` 的结果没有视频 ID 和账号 ID，不能接着查 `video` 或 `posts`；`video` 和 `comments` 传 `posts` 结果里的 `id`，也可以传视频分享链接。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
 - `--pages N` 按 `next_page_token` 翻页，每翻一页算一次调用。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -283,7 +283,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -297,7 +297,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 - 按调用次数计费，每次约 $0.0068 到 $0.06；失败、空结果、参数错误和鉴权失败都不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -317,7 +317,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/wechat-channels-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+完整参数和字段：<https://everyinfra.com/wechat-channels-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_fields_search>
 
 #### `profile`（主页或对象详情）
 
@@ -334,7 +334,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `linked_accounts` | 和这个视频号关联的其他微信账号（profile），每项 name 名称、type 类型（如 公众号）；没有关联账号时没有。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/wechat-channels-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+完整参数和字段：<https://everyinfra.com/wechat-channels-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -359,7 +359,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/wechat-channels-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+完整参数和字段：<https://everyinfra.com/wechat-channels-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_fields_user_posts>
 
 #### `video`（视频详情）
 
@@ -384,7 +384,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/wechat-channels-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+完整参数和字段：<https://everyinfra.com/wechat-channels-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_fields_video>
 
 #### `comments`（评论）
 
@@ -400,7 +400,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `ip_location` | 评论者的 IP 属地，按视频号显示的原样，可能是中文也可能是英文，如 Beijing（comments）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/wechat-channels-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+完整参数和字段：<https://everyinfra.com/wechat-channels-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_fields_comments>
 
 ### 常见问题
 
@@ -410,11 +410,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $6.81 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+按调用次数计费，每千次 $6.81 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_faq>
 
 **能把微信视频号接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>。Agent 能自己搜微信视频号内容、读评论、查账号。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_faq>。Agent 能自己搜微信视频号内容、读评论、查账号。
 
 **用微信视频号数据要注意哪些合规问题？**
 
@@ -422,7 +422,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到微信视频号的哪些数据？**
 
-微信视频号有 5 个能力：关键词搜索、视频详情、用户内容、主页或对象详情、评论。每个能力的参数和返回字段见平台页 <https://everyinfra.com/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api>
+微信视频号有 5 个能力：关键词搜索、视频详情、用户内容、主页或对象详情、评论。每个能力的参数和返回字段见平台页 <https://everyinfra.com/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_faq>
 
 ### 实测记录
 
