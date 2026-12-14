@@ -1,10 +1,14 @@
 # WeChat Channels API（微信视频号 API）
 
+> **已并入 [china-social-media-api/wechat-channels](https://github.com/everyinfra/china-social-media-api/tree/main/wechat-channels)**，这个仓不再更新。
+>
+> **This repo has moved to [china-social-media-api/wechat-channels](https://github.com/everyinfra/china-social-media-api/tree/main/wechat-channels).** It is archived and no longer updated.
+
 [English](#english) · [中文](#中文)
 
 ## English
 
-This repo reads public WeChat Channels data with Python or curl. You can search WeChat Channels videos by keyword and read an account's profile, its videos, one video's details, and its comments. You need one EveryInfra API key. You do not need a WeChat account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $6.81 to $60.00 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra WeChat Channels API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_intro>
+This repo reads public WeChat Channels data with Python or curl. You can search WeChat Channels videos by keyword and read an account's profile, its videos, one video's details, and its comments. You need one EveryInfra API key. You do not need a WeChat account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $6.81 to $60.00 per 1,000 calls. Failed calls are not charged. The EveryInfra WeChat Channels API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -74,9 +78,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `video` | $6.81 |
 | `comments` | $8.00 |
 
-- Billing is per call, about $0.0068 to $0.06 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
+- Billing is per call, about $0.0068 to $0.06 each. Failed calls, parameter errors, and authentication failures are not charged.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -189,7 +192,7 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $6.81 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=en_faq>
+Billing is per call, from $6.81 per 1,000 calls. Failed calls, parameter errors, and authentication failures are not charged.
 
 **Can I connect the WeChat Channels API to Claude or Cursor?**
 
@@ -225,7 +228,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读微信视频号公开数据：按关键词搜视频号视频，读账号资料、账号的视频列表、单条视频详情和评论。只需一把 EveryInfra API Key，不用微信视频号账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $6.81 到 $60.00，失败和空结果不收费。微信视频号共 5 个能力：<https://everyinfra.com/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_intro>
+本仓库用 Python 或 curl 读微信视频号公开数据：按关键词搜视频号视频，读账号资料、账号的视频列表、单条视频详情和评论。只需一把 EveryInfra API Key，不用微信视频号账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $6.81 到 $60.00，失败不收费。微信视频号共 5 个能力：<https://everyinfra.com/wechat-channels-api?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -295,9 +298,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 视频详情 | `video` | $6.81 |
 | 评论 | `comments` | $8.00 |
 
-- 按调用次数计费，每次约 $0.0068 到 $0.06；失败、空结果、参数错误和鉴权失败都不收费。
+- 按调用次数计费，每次约 $0.0068 到 $0.06；失败、参数错误和鉴权失败都不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -410,7 +412,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $6.81 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=wechat-channels-api&utm_content=zh_faq>
+按调用次数计费，每千次 $6.81 起。失败、参数错误和鉴权失败都不收费。
 
 **能把微信视频号接口接进 Claude、Cursor 吗？**
 
